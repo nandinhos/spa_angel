@@ -4,59 +4,58 @@ import { CreditCard, Check } from 'lucide-react';
 
 const Pricing: React.FC = () => {
   return (
-    <section id="investimento" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-slate-50 rounded-[3rem] overflow-hidden shadow-xl border border-slate-100 grid md:grid-cols-5">
+    <section id="investimento" className="min-h-screen flex flex-col justify-center py-24 relative snap-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="max-w-5xl mx-auto">
+          <div className="glass-panel rounded-[3rem] overflow-hidden grid md:grid-cols-5 border border-white/5 shadow-2xl">
             <div className="md:col-span-3 p-12 space-y-8">
               <div>
-                <h2 className="text-emerald-600 font-bold uppercase tracking-widest text-sm mb-4">Seu Próximo Passo</h2>
-                <h3 className="text-4xl font-bold text-blue-950 mb-4">Investimento Mensal</h3>
-                <p className="text-slate-600">
-                  Um valor justo para ter uma especialista cuidando do coração administrativo da sua empresa.
+                <h2 className="text-emerald-500 font-bold uppercase tracking-widest text-xs mb-4">Investimento</h2>
+                <h3 className="text-4xl font-serif text-white mb-4">Plano BPO Premium</h3>
+                <p className="text-slate-400">
+                  Uma assinatura simples para resolver definitivamente a gestão financeira do seu negócio.
                 </p>
               </div>
 
-              <div className="grid gap-4">
+              <div className="grid gap-5">
                 {[
                   "Processos Financeiros Estruturados",
                   "Interface Contábil Sem Complicações",
                   "Relatórios Administrativos Mensais",
-                  "Suporte Sistêmico e Estratégico"
+                  "Suporte Sistêmico e Estratégico",
+                  "Reuniões de Alinhamento Mensal"
                 ].map((item, idx) => (
-                  <div key={idx} className="flex items-center space-x-3">
-                    <div className="bg-emerald-100 p-1 rounded-full">
-                      <Check className="w-4 h-4 text-emerald-600" />
+                  <div key={idx} className="flex items-center space-x-3 group">
+                    <div className="bg-emerald-500/20 p-1 rounded-full group-hover:bg-emerald-500 transition-colors">
+                      <Check className="w-4 h-4 text-emerald-400 group-hover:text-white" />
                     </div>
-                    <span className="text-slate-700 font-medium">{item}</span>
+                    <span className="text-slate-300 font-light">{item}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-6 border-t border-slate-200">
-                <p className="text-sm text-slate-400 italic">
-                  * Contrato com reavaliação sugerida ao final do 6º mês.
+              <div className="pt-6 border-t border-white/5">
+                <p className="text-sm text-amber-400 italic font-medium">
+                  * Contrato com fidelidade mínima de 6 meses para implementação efetiva.
                 </p>
               </div>
             </div>
 
-            <div className="md:col-span-2 bg-blue-900 p-12 flex flex-col justify-center items-center text-center text-white relative">
-              <div className="absolute top-0 right-0 p-8 opacity-10">
-                <CreditCard size={120} />
-              </div>
-              <p className="text-blue-200 uppercase tracking-widest font-bold text-xs mb-4">Valor Fixado</p>
+            <div className="md:col-span-2 bg-gradient-to-br from-emerald-900 to-slate-900 p-12 flex flex-col justify-center items-center text-center relative overflow-hidden">
+              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+
+              <p className="text-emerald-200 uppercase tracking-widest font-bold text-xs mb-4">Valor Mensal</p>
               <div className="flex items-baseline mb-8">
-                <span className="text-2xl font-bold text-emerald-400">R$</span>
-                <span className="text-7xl font-bold mx-2">4.000</span>
-                <span className="text-xl text-blue-300">/mês</span>
+                <span className="text-2xl font-bold text-emerald-500">R$</span>
+                <span className="text-6xl font-serif font-bold text-white mx-2">4.000</span>
               </div>
-              <a 
-                href="https://wa.me/5500000000000" 
-                className="w-full py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-lg transition-all shadow-lg shadow-emerald-500/20"
+              <a
+                href="https://wa.me/5516997041757"
+                className="w-full py-4 bg-white text-slate-900 hover:bg-emerald-400 hover:text-white rounded-xl font-bold text-lg transition-all shadow-xl hover:shadow-emerald-900/40 transform hover:-translate-y-1"
               >
-                Contratar Serviços
+                Assinar Agora
               </a>
-              <p className="mt-6 text-sm text-blue-300">Vagas limitadas para atendimento personalizado.</p>
+              <p className="mt-6 text-xs text-slate-400">Vagas limitadas para garantir exclusividade.</p>
             </div>
           </div>
         </div>

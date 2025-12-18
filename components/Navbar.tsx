@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Menu, X, MessageSquareText } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,108 +28,106 @@ const Navbar: React.FC = () => {
   ];
 
   return (
-    <nav 
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-6'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
+    <>
+      <nav
+        className={`fixed top-6 left-0 right-0 z-50 flex justify-center transition-all duration-300 px-4`}
+      >
+        <motion.div
+          initial={{ y: -100, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: "circOut" }}
+          className={`glass-pill rounded-full px-8 py-4 flex items-center justify-between transition-all duration-300 ${isScrolled ? 'w-full max-w-5xl shadow-2xl bg-slate-950/80' : 'w-full max-w-7xl bg-transparent border-transparent shadow-none'}`}
+        >
+          {/* Logo */}
           <div className="flex-shrink-0">
-            <span className={`text-2xl font-bold tracking-tight text-blue-900`}>
-              Angélica <span className="text-emerald-600 font-light">Domingos</span>
+            <span className={`text-2xl font-bold tracking-tight text-white`}>
+              Angélica <span className="text-gradient-emerald font-light">Domingos</span>
             </span>
           </div>
-          
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-center space-x-6">
-              <div className="flex items-baseline space-x-8 mr-4">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    className="text-slate-600 hover:text-emerald-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                ))}
-              </div>
-              
-              <div className="flex items-center space-x-4 border-l border-slate-200 pl-6">
-                <button
-                  onClick={openChat}
-                  title="Falar com Assistente Virtual"
-                  className="p-2.5 text-blue-900 hover:bg-blue-50 rounded-full transition-all relative group"
-                >
-                  <MessageSquareText size={22} />
-                  <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                  </span>
-                </button>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center space-x-8">
+            <div className="flex items-center space-x-1">
+              {navLinks.map((link) => (
                 <a
-                  href="https://wa.me/5500000000000"
-                  className="bg-emerald-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-600/20 active:scale-95"
+                  key={link.name}
+                  href={link.href}
+                  className="relative px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors group"
                 >
-                  Contato
+                  {link.name}
+                  <span className="absolute inset-x-0 -bottom-1 h-px bg-gradient-to-r from-emerald-500/0 via-emerald-500/70 to-emerald-500/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
                 </a>
-              </div>
+              ))}
+            </div>
+
+            <div className="flex items-center space-x-4 pl-6 border-l border-white/10">
+              <button
+                onClick={openChat}
+                className="p-2 text-emerald-400 hover:text-emerald-300 transition-colors relative"
+              >
+                <MessageSquareText size={20} />
+                <span className="absolute top-1 right-1 w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+              </button>
+              <a
+                href="https://wa.me/5516997041757"
+                target="_blank"
+                rel="noreferrer"
+                className="bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all border border-white/10 hover:border-emerald-500/30"
+              >
+                Falar Agora
+              </a>
             </div>
           </div>
 
-          <div className="md:hidden flex items-center space-x-4">
-            <button
-              onClick={openChat}
-              className="p-2 text-blue-900 hover:bg-blue-50 rounded-full"
-            >
-              <MessageSquareText size={24} />
-            </button>
+          {/* Mobile Toggle */}
+          <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-slate-600 hover:text-emerald-600 p-2"
+              className="text-white p-2"
             >
-              {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </nav>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-100 absolute top-full left-0 w-full p-6 space-y-6 shadow-2xl animate-in slide-in-from-top duration-300">
-          <div className="space-y-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block text-slate-600 hover:text-emerald-600 px-3 py-3 text-lg font-medium border-b border-slate-50"
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            animate={{ opacity: 1, backdropFilter: "blur(10px)" }}
+            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            className="fixed inset-0 z-40 bg-slate-950/90 md:hidden pt-32 px-6"
+          >
+            <div className="flex flex-col space-y-4">
+              {navLinks.map((link, i) => (
+                <motion.a
+                  key={link.name}
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: i * 0.1 }}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-2xl font-serif text-slate-300 hover:text-emerald-400 py-2 border-b border-white/5"
+                >
+                  {link.name}
+                </motion.a>
+              ))}
+              <motion.a
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                href="https://wa.me/5516997041757"
+                className="mt-8 w-full bg-emerald-600 text-white py-4 rounded-xl text-center font-bold text-lg"
               >
-                {link.name}
-              </a>
-            ))}
-          </div>
-          <div className="pt-4 space-y-4">
-            <button
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                openChat();
-              }}
-              className="flex items-center justify-center w-full space-x-2 border border-blue-900 text-blue-900 py-4 rounded-xl font-bold"
-            >
-              <MessageSquareText size={20} />
-              <span>Dúvidas com a Assistente</span>
-            </button>
-            <a
-              href="https://wa.me/5500000000000"
-              className="block w-full text-center bg-emerald-600 text-white px-5 py-4 rounded-xl text-lg font-bold shadow-lg shadow-emerald-600/20"
-            >
-              Falar com Angélica
-            </a>
-          </div>
-        </div>
-      )}
-    </nav>
+                WhatsApp Direto
+              </motion.a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
