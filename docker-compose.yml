@@ -1,0 +1,22 @@
+services:
+  spa-angel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: spa-angel
+    restart: unless-stopped
+    ports:
+      - "3080:80" # Change 3080 to any available port on your VPS
+    networks:
+      - webproxy
+    labels:
+      # Traefik labels (if you use Traefik as reverse proxy)
+      - "traefik.enable=true"
+      - "traefik.http.routers.spa-angel.rule=Host(`angel.seudominio.com.br`)"
+      - "traefik.http.routers.spa-angel.entrypoints=websecure"
+      - "traefik.http.routers.spa-angel.tls.certresolver=letsencrypt"
+      - "traefik.http.services.spa-angel.loadbalancer.server.port=80"
+
+networks:
+  webproxy:
+    external: true # Use your existing network, or set to false to create new
