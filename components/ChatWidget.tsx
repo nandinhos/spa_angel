@@ -86,14 +86,16 @@ const ChatWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-[60]">
+    <div className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-[60]">
       {isOpen ? (
-        <div className="bg-white w-[380px] h-[550px] rounded-[2rem] shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in zoom-in duration-300">
-          <div className="bg-blue-900 p-6 flex justify-between items-center text-white">
+        // MOBILE: Full screen, DESKTOP: Floating window
+        <div className="fixed inset-0 md:relative md:inset-auto bg-white md:w-[380px] md:h-[550px] md:rounded-[2rem] shadow-2xl md:border md:border-slate-200 flex flex-col overflow-hidden animate-in fade-in zoom-in duration-300">
+          {/* Header */}
+          <div className="bg-blue-900 p-4 md:p-6 flex justify-between items-center text-white safe-area-top">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center font-bold text-white shadow-lg">A</div>
               <div>
-                <p className="font-bold">Consultoria Express</p>
+                <p className="font-bold text-sm md:text-base">Consultoria Express</p>
                 <p className="text-xs text-blue-200">Online Agora</p>
               </div>
             </div>
@@ -102,21 +104,22 @@ const ChatWidget: React.FC = () => {
             </button>
           </div>
 
-          <div ref={scrollRef} className="flex-grow p-6 overflow-y-auto space-y-4 bg-slate-50/50">
+          {/* Messages */}
+          <div ref={scrollRef} className="flex-grow p-4 md:p-6 overflow-y-auto space-y-4 bg-slate-50/50">
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[85%] p-4 rounded-2xl flex items-start space-x-2 ${m.role === 'user'
+                <div className={`max-w-[85%] p-3 md:p-4 rounded-2xl flex items-start space-x-2 ${m.role === 'user'
                   ? 'bg-blue-900 text-white rounded-tr-none'
                   : 'bg-white text-slate-700 shadow-md border border-slate-100 rounded-tl-none'
                   }`}>
-                  {m.role === 'bot' ? <Bot size={16} className="mt-1 shrink-0 text-emerald-600" /> : <User size={16} className="mt-1 shrink-0" />}
+                  {m.role === 'bot' ? <Bot size={14} className="mt-1 shrink-0 text-emerald-600" /> : <User size={14} className="mt-1 shrink-0" />}
                   <p className="text-sm leading-relaxed">{m.text}</p>
                 </div>
               </div>
             ))}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-white p-4 rounded-2xl border border-slate-100 flex items-center space-x-2 shadow-sm">
+                <div className="bg-white p-3 md:p-4 rounded-2xl border border-slate-100 flex items-center space-x-2 shadow-sm">
                   <Loader2 size={16} className="animate-spin text-emerald-600" />
                   <span className="text-xs text-slate-400 font-medium italic">Digitando...</span>
                 </div>
@@ -124,19 +127,21 @@ const ChatWidget: React.FC = () => {
             )}
           </div>
 
-          <div className="p-4 bg-white border-t border-slate-100 flex items-center space-x-2">
+          {/* Input - with safe area for iOS */}
+          <div className="p-3 md:p-4 bg-white border-t border-slate-100 flex items-center space-x-2 safe-area-bottom">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleSend()}
               placeholder="Pergunte sobre BPO..."
-              className="flex-grow bg-slate-100 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-900/10 transition-all"
+              className="flex-grow bg-slate-100 rounded-xl px-4 py-3 text-base md:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-900/10 transition-all"
+              style={{ fontSize: '16px' }} // Prevents iOS zoom on focus
             />
             <button
               disabled={isLoading}
               onClick={handleSend}
-              className={`p-3 rounded-xl transition-all ${isLoading ? 'bg-slate-300 text-white' : 'bg-blue-900 text-white hover:bg-blue-800 shadow-lg shadow-blue-900/20'}`}
+              className={`p-3 rounded-xl transition-all min-w-[48px] min-h-[48px] flex items-center justify-center ${isLoading ? 'bg-slate-300 text-white' : 'bg-blue-900 text-white hover:bg-blue-800 shadow-lg shadow-blue-900/20'}`}
             >
               <Send size={18} />
             </button>
@@ -145,10 +150,10 @@ const ChatWidget: React.FC = () => {
       ) : (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-blue-900 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group relative"
+          className="bg-blue-900 text-white w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group relative"
         >
           <div className="absolute inset-0 rounded-full bg-blue-900 animate-ping opacity-20"></div>
-          <MessageCircle size={28} className="group-hover:rotate-12 transition-transform" />
+          <MessageCircle size={24} className="md:w-7 md:h-7 group-hover:rotate-12 transition-transform" />
         </button>
       )}
     </div>
