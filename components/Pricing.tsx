@@ -46,18 +46,25 @@ const Pricing: React.FC = () => {
             <div className="md:col-span-2 bg-gradient-to-br from-emerald-900 to-slate-900 p-6 sm:p-8 md:p-12 flex flex-col justify-center items-center text-center relative overflow-hidden">
               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
 
-              <p className="text-emerald-200 uppercase tracking-widest font-bold text-[10px] md:text-xs mb-3 md:mb-4">Valor Mensal</p>
-              <div className="flex items-baseline mb-6 md:mb-8">
-                <span className="text-xl md:text-2xl font-bold text-emerald-500">R$</span>
-                <span className="text-5xl md:text-6xl font-serif font-bold text-white mx-2">4.000</span>
+              <p className="text-emerald-200 uppercase tracking-widest font-bold text-[10px] md:text-xs mb-3 md:mb-4">Consultoria Personalizada</p>
+              <div className="flex flex-col items-center mb-6 md:mb-8">
+                <span className="text-white font-serif text-2xl md:text-3xl mb-2">Diagnóstico Estratégico</span>
+                <span className="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-tighter mb-4">Gratuito por tempo limitado</span>
+                <div className="flex items-baseline opacity-50">
+                  <span className="text-sm font-bold text-emerald-500">A partir de R$</span>
+                  <span className="text-2xl font-serif font-bold text-white mx-1">4.000</span>
+                  <span className="text-xs text-slate-400">/mês</span>
+                </div>
               </div>
               <a
                 href="https://wa.me/5516997041757"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full py-3 md:py-4 bg-white text-slate-900 hover:bg-emerald-400 hover:text-white rounded-xl font-bold text-base md:text-lg transition-all shadow-xl hover:shadow-emerald-900/40 transform hover:-translate-y-1 active:scale-[0.98] text-center"
               >
-                Assinar Agora
+                Agendar Diagnóstico
               </a>
-              <p className="mt-4 md:mt-6 text-[10px] md:text-xs text-slate-400">Vagas limitadas para garantir exclusividade.</p>
+              <p className="mt-4 md:mt-6 text-[10px] md:text-xs text-slate-400">Vagas para onboarding em Fevereiro/Março.</p>
             </div>
           </div>
         </div>

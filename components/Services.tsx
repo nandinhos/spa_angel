@@ -81,7 +81,7 @@ const Services: React.FC = () => {
           >
             <h4 className="text-xl md:text-2xl font-serif text-white mb-2">Personalizado?</h4>
             <p className="text-emerald-200/70 text-sm mb-4 md:mb-6">Precisa de um escopo específico para sua indústria?</p>
-            <a href="https://wa.me/5516997041757" className="w-full sm:w-auto px-6 py-3 bg-white text-slate-900 rounded-full font-bold text-sm hover:bg-emerald-400 transition-colors text-center">
+            <a href="https://wa.me/5516997041757" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-6 py-3 bg-white text-slate-900 rounded-full font-bold text-sm hover:bg-emerald-400 transition-colors text-center">
               Falar com Angélica
             </a>
           </motion.div>

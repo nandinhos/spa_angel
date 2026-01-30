@@ -15,10 +15,10 @@ const About: React.FC = () => {
 
             <div className="space-y-4 md:space-y-6 text-slate-300 text-base md:text-lg font-light leading-relaxed">
               <p>
-                Minha atuação vai além dos números. O objetivo é implementar uma cultura de organização que permita que você, empresário, tome decisões baseadas em dados, não em intuição.
+                Minha missão é devolver o tempo e a tranquilidade ao empresário. Através do **BPO Financeiro**, implemento processos que transformam a gestão em um diferencial competitivo.
               </p>
               <p>
-                Com experiência em reestruturação, transformo departamentos financeiros caóticos em setores de alta performance e previsibilidade.
+                Especialista em reestruturação, foco na organização de fluxos operacionais e na geração de inteligência financeira para decisões de impacto.
               </p>
             </div>
 

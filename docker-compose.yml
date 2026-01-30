@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - VITE_GEMINI_API_KEY=${GEMINI_API_KEY}
     container_name: spa-angel
     restart: unless-stopped
     ports:

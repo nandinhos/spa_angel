@@ -21,7 +21,7 @@ const Footer: React.FC = () => {
             <div className="flex flex-wrap justify-center gap-4 md:space-x-6">
               <a href="https://www.linkedin.com/in/angelica-domingos/" className="text-slate-400 hover:text-white transition-colors text-xs md:text-sm uppercase tracking-wider font-medium py-2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href="https://wa.me/5516997041757" className="text-slate-400 hover:text-emerald-400 transition-colors text-xs md:text-sm uppercase tracking-wider font-medium py-2" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a href="#" className="text-slate-400 hover:text-rose-400 transition-colors text-xs md:text-sm uppercase tracking-wider font-medium py-2">E-mail</a>
+              <a href="mailto:angelica.domingos@hotmail.com" className="text-slate-400 hover:text-rose-400 transition-colors text-xs md:text-sm uppercase tracking-wider font-medium py-2">E-mail</a>
             </div>
             <p className="text-slate-600 text-[10px] md:text-xs">CNPJ 57.888.113/0001-92</p>
           </div>

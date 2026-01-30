@@ -119,6 +119,8 @@ const Navbar: React.FC = () => {
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.5 }}
                 href="https://wa.me/5516997041757"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-8 w-full bg-emerald-600 text-white py-4 rounded-xl text-center font-bold text-lg"
               >
                 WhatsApp Direto
